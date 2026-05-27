@@ -1,0 +1,20 @@
+{
+  "name": "library-management-system",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/admin",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev -w @library/admin",
+    "dev:mobile": "npm run dev -w @library/mobile",
+    "build": "npm run build -w @library/admin && npm run build -w @library/mobile",
+    "typecheck": "npm run typecheck -w @library/admin && npm run typecheck -w @library/mobile",
+    "test": "npm run test -w @library/admin && npm run test -w @library/mobile",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
