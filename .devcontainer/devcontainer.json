@@ -1,0 +1,26 @@
+{
+  "name": "Library Management",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [5137],
+  "portsAttributes": {
+    "5137": {
+      "label": "Library Management",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "npm install && dotnet restore LibraryManagement.sln",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "Vue.volar"
+      ]
+    }
+  }
+}

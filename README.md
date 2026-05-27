@@ -84,3 +84,24 @@ docker compose up --build
 - 健康检查：`https://你的服务名.onrender.com/api/health`
 
 Render 免费 Web Service 可能会休眠，首次访问会慢。免费 PostgreSQL 适合演示，不适合长期保存生产数据。
+
+## GitHub Codespaces 临时外网预览
+
+如果只想最快拿到一个外网可访问地址，不想折腾服务器或 Render，可以用 Codespaces：
+
+1. 打开 GitHub 仓库。
+2. 点击 `Code` -> `Codespaces` -> `Create codespace on develop`。
+3. 等环境创建完成。
+4. 在 Codespaces 终端运行：
+
+```bash
+bash scripts/start-codespaces.sh
+```
+
+启动后打开转发的 5137 端口，访问：
+
+- `/admin/`
+- `/m/`
+- `/api/health`
+
+这是开发预览方案，适合临时给别人看；Codespaces 停止后地址会失效。
